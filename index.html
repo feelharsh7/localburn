@@ -1,242 +1,424 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LocalBurn — 100% Private Browser Auto-Captions &amp; Burn-In</title>
+  <title>LocalBurn — Private Browser Auto-Captions &amp; Export</title>
   <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-amber-400 selection:text-zinc-950">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+      background-color: #050608;
+      color: #f5f5f7;
+      overflow-x: hidden;
+    }
 
-  <!-- Top Bar -->
-  <header class="border-b border-zinc-800/80 bg-zinc-950/90 sticky top-0 z-30 backdrop-blur">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-400 text-zinc-950 font-black text-sm">LB</span>
-        <span class="font-bold tracking-tight text-lg">LocalBurn</span>
-        <span class="hidden sm:inline-block text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-          0 KB Uploaded
+    /* Ambient refractive backdrop */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 0%, #0d1322 0%, #050608 65%);
+    }
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(90px);
+      opacity: 0.42;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 480px; height: 480px;
+      top: -120px; left: -80px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.38), transparent 70%);
+    }
+    .orb-2 {
+      width: 520px; height: 520px;
+      top: 18%; right: -140px;
+      background: radial-gradient(circle, rgba(129, 140, 248, 0.34), transparent 70%);
+      animation-delay: -6s;
+    }
+    .orb-3 {
+      width: 420px; height: 420px;
+      bottom: -100px; left: 28%;
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.24), transparent 70%);
+      animation-delay: -11s;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(28px, -24px, 0) scale(1.08); }
+    }
+
+    /* Liquid Glass Surfaces */
+    .liquid-glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0.06) 100%);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.05),
+        0 24px 60px -16px rgba(0, 0, 0, 0.65);
+      transition: transform 0.35s var(--ease-spring), border-color 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-spring);
+    }
+    .liquid-glass-subtle {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+      transition: all 0.3s var(--ease-spring);
+    }
+    .liquid-pill {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.25), 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .liquid-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(229, 231, 235, 0.90) 100%);
+      color: #09090b;
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 1),
+        0 10px 28px -6px rgba(255, 255, 255, 0.22);
+      transition: transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-spring), filter 0.28s ease;
+    }
+    .liquid-btn:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 1),
+        0 14px 34px -6px rgba(255, 255, 255, 0.30);
+    }
+    .liquid-btn:active {
+      transform: scale(0.98);
+    }
+    .liquid-btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+      transition: all 0.28s var(--ease-spring);
+    }
+    .liquid-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .liquid-btn-ghost:active {
+      transform: scale(0.98);
+    }
+
+    /* Segmented sliding control */
+    .seg-track {
+      position: relative;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .seg-thumb {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.09) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.38s var(--ease-spring);
+    }
+    .seg-thumb.right {
+      transform: translateX(100%);
+    }
+
+    /* Smooth panel fade */
+    .fade-swap {
+      animation: fadeSwap 0.35s var(--ease-spring);
+    }
+    @keyframes fadeSwap {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-white selection:text-zinc-950">
+
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Floating Liquid Glass Navigation -->
+  <header class="sticky top-4 z-40 px-4">
+    <nav class="max-w-4xl mx-auto liquid-pill rounded-full px-3 py-2 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5 pl-1.5">
+        <span class="h-7 w-7 rounded-full bg-white text-zinc-950 flex items-center justify-center shadow-sm">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 10h8v-2H8v2zm0-4h5V8H8v2z"/>
+          </svg>
+        </span>
+        <span class="font-semibold tracking-tight text-sm text-white">LocalBurn</span>
+      </a>
+
+      <div class="hidden sm:flex items-center gap-6 text-xs font-medium text-zinc-300">
+        <a href="#experience" class="hover:text-white transition">Experience</a>
+        <a href="#pricing" class="hover:text-white transition">Pricing</a>
+        <span class="inline-flex items-center gap-1.5 text-emerald-300/90">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          0 KB uploaded
         </span>
       </div>
-      <div class="flex items-center gap-3">
-        <a href="#pricing" class="text-sm text-zinc-300 hover:text-white transition">Pricing</a>
-        <a href="#waitlist" class="text-sm font-semibold px-3.5 py-2 rounded-lg bg-amber-400 text-zinc-950 hover:bg-amber-300 transition">
-          Reserve ₹399 Spot
-        </a>
-      </div>
-    </div>
+
+      <a href="#access" class="liquid-btn rounded-full px-4 py-1.5 text-xs font-semibold">
+        Get Access
+      </a>
+    </nav>
   </header>
 
-  <main>
-    <!-- Hero -->
-    <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-14 pb-12 sm:pt-20 sm:pb-16">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 mb-6">
-        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-        100% Private · Runs locally in your browser
+  <main class="max-w-5xl mx-auto px-4 sm:px-6">
+
+    <!-- Hero: Immediate Studio Feel + 1-Step Access -->
+    <section class="pt-12 pb-14 sm:pt-16 sm:pb-20 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 liquid-glass-subtle rounded-full px-3.5 py-1.5 text-xs text-zinc-200">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Private browser engine · Works offline
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.03em] text-white leading-[1.07]">
+          Burn captions locally.
+          <span class="block text-zinc-400 font-medium mt-1">Never rent your own exports.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-zinc-300/90 max-w-xl leading-relaxed font-normal">
+          Drop a vertical clip, style crisp Reels captions, and export 1080p right inside your browser tab. Zero monthly subscription, zero watermarks, and zero client footage uploaded to third-party servers.
+        </p>
+
+        <!-- Familiar 1-Step Inline Access Bar -->
+        <div id="access" class="liquid-glass rounded-3xl p-4 sm:p-5 max-w-xl space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-medium text-zinc-300">Choose your early access pass</span>
+            <!-- Sliding Plan Pill -->
+            <div class="seg-track rounded-full p-1 inline-grid grid-cols-2 w-60 text-xs font-medium">
+              <div id="hero-seg-thumb" class="seg-thumb right"></div>
+              <button type="button" data-plan="free_beta" class="hero-plan-opt relative z-10 py-1.5 text-center text-zinc-400 transition">
+                Free Beta
+              </button>
+              <button type="button" data-plan="founder_preorder_399" class="hero-plan-opt relative z-10 py-1.5 text-center text-white transition">
+                ₹399 Founder
+              </button>
+            </div>
+          </div>
+
+          <form id="waitlist-form" class="flex flex-col sm:flex-row gap-2.5">
+            <input id="email" name="email" type="email" required placeholder="Enter your email..."
+              class="flex-1 rounded-2xl bg-black/40 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-white/40 transition" />
+            <button id="primary-submit-btn" type="submit"
+              class="liquid-btn rounded-2xl px-6 py-3 text-sm font-semibold whitespace-nowrap">
+              Reserve ₹399 Spot
+            </button>
+          </form>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-400 px-1">
+            <span id="plan-hint">One-time ₹399 ($15 USD) lifetime pass · First 50 Founders</span>
+            <button id="alt-submit-btn" type="button" class="underline decoration-white/25 hover:text-white transition">
+              Or join Free Beta instead
+            </button>
+          </div>
+
+          <div id="status-box" class="hidden rounded-2xl px-4 py-3 text-xs font-medium border"></div>
+        </div>
       </div>
 
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white max-w-3xl leading-[1.12]">
-        Burn captions into vertical videos without paying $20/month or uploading client footage.
-      </h1>
+      <!-- Right: Tactile Liquid-Glass Studio Preview (Feels Familiar Immediately) -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="liquid-glass rounded-[34px] p-3.5 w-full max-w-[330px]">
+          <!-- Window Top Controls -->
+          <div class="flex items-center justify-between px-2 pb-3">
+            <div class="flex items-center gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
+            </div>
+            <span class="text-[11px] font-medium text-emerald-300 bg-emerald-400/10 border border-emerald-400/20 px-2.5 py-0.5 rounded-full">
+              0 KB Uploaded
+            </span>
+          </div>
 
-      <p class="mt-5 text-base sm:text-lg text-zinc-300 max-w-2xl leading-relaxed">
-        Cloud editors paywalled auto-captions, delete unused credits when you downgrade, and claim broad rights over uploaded clips. LocalBurn transcribes audio and burns clean 1080p captions right inside your browser—even with Wi-Fi turned off.
-      </p>
+          <!-- 9:16 Live Preview Frame -->
+          <div class="relative aspect-[9/14] rounded-[24px] overflow-hidden bg-gradient-to-b from-slate-900 via-zinc-900 to-black border border-white/10 flex flex-col justify-between p-4">
+            <div class="flex items-center justify-between text-[10px] text-zinc-400">
+              <span>clip_04_final.mp4</span>
+              <span>1080p · 30fps</span>
+            </div>
 
-      <div class="mt-8 flex flex-col sm:flex-row gap-3">
-        <button id="hero-founder-btn" type="button" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-amber-400 text-zinc-950 font-bold text-base hover:bg-amber-300 transition">
-          Reserve ₹399 Founder Spot ($15 One-Time)
-        </button>
-        <button id="hero-free-btn" type="button" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-200 font-semibold text-base hover:border-zinc-500 transition">
-          Join Free Beta
-        </button>
+            <!-- Subtle waveform visual -->
+            <div class="my-auto flex flex-col items-center gap-6">
+              <div class="flex items-end gap-1 h-8 opacity-45" aria-hidden="true">
+                <span class="w-1 bg-white rounded-full h-3 animate-pulse"></span>
+                <span class="w-1 bg-white rounded-full h-7 animate-pulse" style="animation-delay:0.1s"></span>
+                <span class="w-1 bg-white rounded-full h-5 animate-pulse" style="animation-delay:0.2s"></span>
+                <span class="w-1 bg-white rounded-full h-8 animate-pulse" style="animation-delay:0.3s"></span>
+                <span class="w-1 bg-white rounded-full h-4 animate-pulse" style="animation-delay:0.15s"></span>
+                <span class="w-1 bg-white rounded-full h-6 animate-pulse" style="animation-delay:0.25s"></span>
+              </div>
+
+              <!-- Live Adaptive Caption Box -->
+              <div id="live-caption-preview" class="text-center px-3 py-2 transition-all duration-300">
+                <span id="cap-w1" class="text-xl font-bold tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">ZERO</span>
+                <span id="cap-w2" class="text-xl font-bold tracking-tight text-amber-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]"> CLOUD</span>
+                <span id="cap-w3" class="text-xl font-bold tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]"> UPLOAD</span>
+              </div>
+            </div>
+
+            <!-- Interactive Style Switcher inside the glass frame -->
+            <div class="liquid-glass-subtle rounded-2xl p-1.5 grid grid-cols-3 gap-1 text-[11px] font-medium">
+              <button type="button" data-cap="gold" class="cap-style-btn rounded-xl py-1.5 bg-white/15 text-white transition">Gold</button>
+              <button type="button" data-cap="pill" class="cap-style-btn rounded-xl py-1.5 text-zinc-400 hover:text-white transition">Clean Pill</button>
+              <button type="button" data-cap="mint" class="cap-style-btn rounded-xl py-1.5 text-zinc-400 hover:text-white transition">Mint</button>
+            </div>
+          </div>
+        </div>
       </div>
-
-      <p class="mt-3 text-xs text-zinc-400">
-        Zero footage ever leaves your device. First 50 Founders lock in lifetime access for ₹399 ($15) once.
-      </p>
     </section>
 
-    <!-- Interactive Before vs After Comparison -->
-    <section id="compare" class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-8">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+    <!-- Smooth Segmented Experience Comparison -->
+    <section id="experience" class="py-12">
+      <div class="liquid-glass rounded-[32px] p-6 sm:p-9">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
-            <h2 class="text-xl sm:text-2xl font-bold text-white">Cloud Editors vs. LocalBurn</h2>
-            <p class="text-sm text-zinc-400 mt-1">Tap to compare what happens when you click Export.</p>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Built to feel effortless from day one</h2>
+            <p class="text-sm text-zinc-400 mt-1">Switch between what cloud apps do and how LocalBurn handles your clip.</p>
           </div>
-          <div class="inline-flex rounded-xl bg-zinc-950 p-1 border border-zinc-800 self-start">
-            <button id="btn-before" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-red-500/20 text-red-300 border border-red-500/30 transition">
-              Before (Cloud Trap)
-            </button>
-            <button id="btn-after" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold text-zinc-400 hover:text-white transition">
-              After (LocalBurn)
-            </button>
+
+          <div class="seg-track rounded-full p-1 inline-grid grid-cols-2 w-64 text-xs font-medium self-start">
+            <div id="comp-seg-thumb" class="seg-thumb right"></div>
+            <button id="tab-cloud" type="button" class="relative z-10 py-2 text-zinc-400 transition">Cloud Editors</button>
+            <button id="tab-local" type="button" class="relative z-10 py-2 text-white transition">LocalBurn</button>
           </div>
         </div>
 
-        <div id="panel-before" class="grid md:grid-cols-3 gap-4">
-          <div class="rounded-xl bg-zinc-950 border border-red-500/30 p-5">
-            <div class="text-xs font-semibold uppercase tracking-wider text-red-400">1. Paywalled Basics</div>
-            <p class="mt-2 text-sm text-zinc-200 font-medium">CapCut Pro ($19.99/mo) &amp; VEED ($25–$45/mo)</p>
-            <p class="mt-2 text-xs text-zinc-400">Basic auto-captions sit behind monthly paywalls; unused credits vanish when you downgrade.</p>
+        <div id="comp-grid" class="grid md:grid-cols-3 gap-4 fade-swap">
+          <div class="liquid-glass-subtle rounded-2xl p-5">
+            <div class="text-xs font-medium text-emerald-300 mb-2">01 · Instant Local Render</div>
+            <p class="text-sm font-semibold text-white">Runs inside your browser tab</p>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">No waiting in cloud render queues and no upload bars. Works even when Wi-Fi is turned off.</p>
           </div>
-          <div class="rounded-xl bg-zinc-950 border border-red-500/30 p-5">
-            <div class="text-xs font-semibold uppercase tracking-wider text-red-400">2. NDA &amp; Footage Risk</div>
-            <p class="mt-2 text-sm text-zinc-200 font-medium">Cloud upload required</p>
-            <p class="mt-2 text-xs text-zinc-400">Raw client footage leaves your laptop onto third-party servers with broad licensing terms.</p>
+          <div class="liquid-glass-subtle rounded-2xl p-5">
+            <div class="text-xs font-medium text-emerald-300 mb-2">02 · NDA Safe</div>
+            <p class="text-sm font-semibold text-white">Client footage stays on disk</p>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Zero third-party servers ever touch your raw files—no cloud licensing terms over client work.</p>
           </div>
-          <div class="rounded-xl bg-zinc-950 border border-red-500/30 p-5">
-            <div class="text-xs font-semibold uppercase tracking-wider text-red-400">3. Export Hostage</div>
-            <p class="mt-2 text-sm text-zinc-200 font-medium">Watermarks &amp; annual locks</p>
-            <p class="mt-2 text-xs text-zinc-400">Finish editing, click Export, and hit forced watermarks or annual-only checkout walls.</p>
-          </div>
-        </div>
-
-        <div id="panel-after" class="hidden grid md:grid-cols-3 gap-4">
-          <div class="rounded-xl bg-zinc-950 border border-emerald-500/40 p-5">
-            <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">1. Pay Once</div>
-            <p class="mt-2 text-sm text-zinc-200 font-medium">₹399 INR / $15 USD Founder Pass</p>
-            <p class="mt-2 text-xs text-zinc-400">Zero credit meters, zero recurring rent for captioning that runs on your own device.</p>
-          </div>
-          <div class="rounded-xl bg-zinc-950 border border-emerald-500/40 p-5">
-            <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">2. Zero Server Upload</div>
-            <p class="mt-2 text-sm text-zinc-200 font-medium">0 KB leaves your browser</p>
-            <p class="mt-2 text-xs text-zinc-400">Every frame renders locally on your machine. Safe for confidential client and NDA videos.</p>
-          </div>
-          <div class="rounded-xl bg-zinc-950 border border-emerald-500/40 p-5">
-            <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">3. Clean 1080p Export</div>
-            <p class="mt-2 text-sm text-zinc-200 font-medium">Bold Reels/Shorts presets</p>
-            <p class="mt-2 text-xs text-zinc-400">Export 9:16 vertical videos with burned-in word-highlight captions and zero watermarks.</p>
+          <div class="liquid-glass-subtle rounded-2xl p-5">
+            <div class="text-xs font-medium text-emerald-300 mb-2">03 · Pay Once</div>
+            <p class="text-sm font-semibold text-white">Clean 1080p MP4, zero rent</p>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">No disappearing monthly credits, no forced annual upgrades, and no export watermarks.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Dual Pricing -->
-    <section id="pricing" class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-      <h2 class="text-2xl font-bold text-white">Simple Pricing. No Monthly Rent.</h2>
-      <p class="text-sm text-zinc-400 mt-1">Lock in your Founder Pass spot before public launch.</p>
+    <!-- Adaptive Pricing Section -->
+    <section id="pricing" class="py-12 pb-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Simple pricing. Adaptive to your region.</h2>
+          <p class="text-sm text-zinc-400 mt-1">Lock in the Founder Pass once. Keep local exports forever.</p>
+        </div>
 
-      <div class="mt-6 grid md:grid-cols-2 gap-6">
-        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 flex flex-col justify-between">
+        <!-- Currency Switcher -->
+        <div class="seg-track rounded-full p-1 inline-grid grid-cols-2 w-52 text-xs font-medium self-start">
+          <div id="curr-seg-thumb" class="seg-thumb"></div>
+          <button id="curr-inr" type="button" class="relative z-10 py-1.5 text-white transition">India (₹)</button>
+          <button id="curr-usd" type="button" class="relative z-10 py-1.5 text-zinc-400 transition">Global ($)</button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Free Beta Card -->
+        <div class="liquid-glass-subtle rounded-[28px] p-7 flex flex-col justify-between">
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Free Beta</div>
-            <div class="mt-2 text-3xl font-extrabold text-white">₹0 / $0</div>
-            <ul class="mt-4 space-y-2 text-sm text-zinc-300">
-              <li>• Local browser captioning &amp; preview</li>
-              <li>• Up to 3 clean 720p exports / day</li>
-              <li>• 0 KB uploaded — works offline</li>
+            <div class="text-xs font-medium text-zinc-400">Free Beta</div>
+            <div id="price-free" class="mt-2 text-3xl font-semibold tracking-tight text-white">₹0</div>
+            <p class="text-xs text-zinc-400 mt-1">Test the full local engine on your own clips.</p>
+            <ul class="mt-6 space-y-2.5 text-sm text-zinc-300">
+              <li>Local browser transcription &amp; preview</li>
+              <li>Up to 3 clean 720p exports per day</li>
+              <li>0 KB uploaded — works offline</li>
             </ul>
           </div>
-          <button id="card-free-btn" type="button" class="mt-6 w-full inline-flex justify-center px-4 py-3 rounded-xl border border-zinc-700 text-sm font-semibold text-zinc-200 hover:border-zinc-500 transition">
+          <button id="card-free-btn" type="button" class="liquid-btn-ghost mt-8 w-full rounded-2xl py-3 text-sm font-medium text-white">
             Join Free Beta
           </button>
         </div>
 
-        <div class="rounded-2xl border border-amber-400/60 bg-zinc-900 p-6 flex flex-col justify-between relative">
-          <span class="absolute -top-3 right-5 px-2.5 py-0.5 rounded-full bg-amber-400 text-zinc-950 text-xs font-bold">
+        <!-- Founder Pass Card -->
+        <div class="liquid-glass rounded-[28px] p-7 flex flex-col justify-between relative">
+          <span class="absolute top-6 right-6 text-[11px] font-medium px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white">
             First 50 Founders
           </span>
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-amber-400">Founder Pass (Lifetime)</div>
-            <div class="mt-2 flex items-baseline gap-3">
-              <span class="text-3xl font-extrabold text-white">₹399</span>
-              <span class="text-sm text-zinc-400">India (UPI) · or <strong class="text-white">$15 USD</strong> Global</span>
+            <div class="text-xs font-medium text-sky-300">Founder Pass · Lifetime</div>
+            <div class="mt-2 flex items-baseline gap-2.5">
+              <span id="price-founder" class="text-3xl font-semibold tracking-tight text-white">₹399</span>
+              <span id="price-sub" class="text-xs text-zinc-400">one-time · UPI / Cards</span>
             </div>
-            <ul class="mt-4 space-y-2 text-sm text-zinc-200">
-              <li>• Unlimited 1080p / 4K watermark-free burn-in exports</li>
-              <li>• Bold Reels/Shorts word-highlight presets</li>
-              <li>• Hinglish + English local caption support</li>
-              <li>• One-time payment — zero monthly subscription</li>
+            <p class="text-xs text-zinc-400 mt-1">Every preset and unlimited local HD/4K exports.</p>
+            <ul class="mt-6 space-y-2.5 text-sm text-zinc-200">
+              <li>Unlimited 1080p / 4K watermark-free burn-in</li>
+              <li>Bold Reels &amp; Shorts word-highlight styles</li>
+              <li>Hinglish + English local caption models</li>
+              <li>Zero recurring monthly subscription</li>
             </ul>
           </div>
-          <button id="card-founder-btn" type="button" class="mt-6 w-full inline-flex justify-center px-4 py-3 rounded-xl bg-amber-400 text-zinc-950 text-sm font-bold hover:bg-amber-300 transition">
+          <button id="card-founder-btn" type="button" class="liquid-btn mt-8 w-full rounded-2xl py-3 text-sm font-semibold">
             Reserve ₹399 Founder Spot
           </button>
         </div>
       </div>
     </section>
-
-    <!-- Waitlist Capture -->
-    <section id="waitlist" class="max-w-3xl mx-auto px-4 sm:px-6 py-12 pb-16">
-      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 sm:p-8">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-xl sm:text-2xl font-bold text-white">Reserve Your Early Access Spot</h2>
-          <span id="selected-badge" class="text-xs px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 font-medium">
-            Ready for instant signup
-          </span>
-        </div>
-        <p class="text-sm text-zinc-400 mt-1">Enter your email once, then pick Free Beta or ₹399 Founder Spot below.</p>
-
-        <form id="waitlist-form" class="mt-6 space-y-4">
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Your Email</label>
-              <input id="email" name="email" type="email" required placeholder="you@gmail.com"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-amber-400" />
-            </div>
-            <div>
-              <label for="pain" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">What do you edit? (Optional)</label>
-              <input id="pain" name="pain" type="text" placeholder="e.g. Instagram Reels, client clips, YouTube Shorts"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-amber-400" />
-            </div>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-3 pt-1">
-            <button id="submit-free-btn" type="button"
-              class="w-full px-5 py-3 rounded-xl bg-zinc-800 border border-zinc-700 text-white font-semibold text-sm hover:border-zinc-500 transition">
-              Join Free Beta
-            </button>
-            <button id="submit-founder-btn" type="button"
-              class="w-full px-5 py-3 rounded-xl bg-amber-400 text-zinc-950 font-bold text-sm hover:bg-amber-300 transition">
-              Reserve ₹399 Founder Spot
-            </button>
-          </div>
-        </form>
-
-        <div id="status-box" class="hidden mt-4 rounded-xl p-4 text-sm border"></div>
-      </div>
-    </section>
   </main>
 
-  <!-- Clean Policy & Contact Footer (Ready for Payment Gateway Review) -->
-  <footer class="border-t border-zinc-900 bg-zinc-950 py-10">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
-      <div class="grid sm:grid-cols-4 gap-6 text-xs text-zinc-400">
-        <div>
-          <div class="font-semibold text-zinc-200 mb-1.5">Privacy Policy</div>
-          <p class="leading-relaxed">Your videos never leave your browser. All caption rendering happens locally on your device with zero server uploads. We only collect the email you submit on this waitlist.</p>
-        </div>
-        <div>
-          <div class="font-semibold text-zinc-200 mb-1.5">Terms of Use</div>
-          <p class="leading-relaxed">LocalBurn provides browser-based video captioning software for content you own or have permission to edit. Founder Pass grants single-user lifetime access to local web exports.</p>
-        </div>
-        <div>
-          <div class="font-semibold text-zinc-200 mb-1.5">Refund Policy</div>
-          <p class="leading-relaxed">Full 7-day no-questions-asked refund on paid Founder Passes if exports do not work cleanly on your computer or browser.</p>
-        </div>
-        <div>
-          <div class="font-semibold text-zinc-200 mb-1.5">Contact</div>
-          <p class="leading-relaxed">Questions or support:<br /><span class="text-zinc-200 select-all">tanvi@yourdomain.com</span></p>
-        </div>
-      </div>
-      <div class="pt-4 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
-        <span>© 2026 LocalBurn. Built for creators who want local speed without rental software.</span>
-        <span>0 KB video upload · Runs in browser</span>
+  <!-- Minimalist Footer -->
+  <footer class="border-t border-white/10 py-8 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+      <span>© 2026 LocalBurn · 0 KB uploaded · Contact: <span class="text-zinc-200 select-all">tanvi@yourdomain.com</span></span>
+      <div class="flex items-center gap-5">
+        <button type="button" data-policy="privacy" class="policy-link hover:text-white transition">Privacy Policy</button>
+        <button type="button" data-policy="terms" class="policy-link hover:text-white transition">Terms of Use</button>
+        <button type="button" data-policy="refund" class="policy-link hover:text-white transition">Refund Policy</button>
       </div>
     </div>
   </footer>
 
+  <!-- Liquid Glass Policy Sheet Modal -->
+  <div id="policy-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+    <div class="liquid-glass rounded-3xl max-w-md w-full p-6 space-y-4 fade-swap">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-title" class="text-base font-semibold text-white">Policy</h3>
+        <button id="modal-close" type="button" class="h-7 w-7 rounded-full bg-white/10 hover:bg-white/20 text-xs text-white flex items-center justify-center transition">✕</button>
+      </div>
+      <p id="modal-body" class="text-sm text-zinc-300 leading-relaxed"></p>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
-    // LAUNCH SETTINGS — Replace the link below with your live Formspree link
+    // LAUNCH SETTINGS — Live Formspree Endpoint
     // =========================================================================
     const CONFIG = {
-      // Live Formspree waitlist endpoint for LocalBurn
       WAITLIST_ENDPOINT: "https://formspree.io/f/meakgvgw",
-
-      // Optional: Paste your Razorpay Payment Page link later when ready
       PREORDER_PAYMENT_URL: "https://rzp.io/l/REPLACE_WITH_RAZORPAY_LINK"
     };
 
@@ -244,110 +426,250 @@
       return !val || val.includes("REPLACE_WITH_");
     }
 
-    // Before vs After toggle
-    const btnBefore = document.getElementById("btn-before");
-    const btnAfter = document.getElementById("btn-after");
-    const panelBefore = document.getElementById("panel-before");
-    const panelAfter = document.getElementById("panel-after");
+    // State
+    let selectedPlan = "founder_preorder_399";
+    let currency = navigator.language && !navigator.language.includes("IN") ? "USD" : "INR";
 
-    btnBefore.addEventListener("click", () => {
-      panelBefore.classList.remove("hidden");
-      panelAfter.classList.add("hidden");
-      btnBefore.className = "px-4 py-2 rounded-lg text-sm font-semibold bg-red-500/20 text-red-300 border border-red-500/30 transition";
-      btnAfter.className = "px-4 py-2 rounded-lg text-sm font-semibold text-zinc-400 hover:text-white transition";
-    });
+    // Hero Plan Segmented Control
+    const heroThumb = document.getElementById("hero-seg-thumb");
+    const heroOpts = document.querySelectorAll(".hero-plan-opt");
+    const primaryBtn = document.getElementById("primary-submit-btn");
+    const altBtn = document.getElementById("alt-submit-btn");
+    const planHint = document.getElementById("plan-hint");
 
-    btnAfter.addEventListener("click", () => {
-      panelAfter.classList.remove("hidden");
-      panelBefore.classList.add("hidden");
-      btnAfter.className = "px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 transition";
-      btnBefore.className = "px-4 py-2 rounded-lg text-sm font-semibold text-zinc-400 hover:text-white transition";
-    });
-
-    function showStatus(message, isSuccess = true) {
-      const box = document.getElementById("status-box");
-      box.classList.remove("hidden", "bg-emerald-500/10", "border-emerald-500/30", "text-emerald-200", "bg-red-500/10", "border-red-500/30", "text-red-200");
-      if (isSuccess) {
-        box.classList.add("bg-emerald-500/10", "border-emerald-500/30", "text-emerald-200");
+    function setPlan(planType) {
+      selectedPlan = planType;
+      const isFounder = planType === "founder_preorder_399";
+      heroThumb.classList.toggle("right", isFounder);
+      heroOpts.forEach((btn) => {
+        const active = btn.dataset.plan === planType;
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("text-zinc-400", !active);
+      });
+      if (isFounder) {
+        primaryBtn.textContent = currency === "INR" ? "Reserve ₹399 Spot" : "Reserve $15 Spot";
+        planHint.textContent = "One-time ₹399 ($15 USD) lifetime pass · First 50 Founders";
+        altBtn.textContent = "Or join Free Beta instead";
       } else {
-        box.classList.add("bg-red-500/10", "border-red-500/30", "text-red-200");
+        primaryBtn.textContent = "Join Free Beta";
+        planHint.textContent = "Free early access · Test local exports with 0 KB uploaded";
+        altBtn.textContent = "Switch to ₹399 Founder Pass";
       }
-      box.textContent = message;
     }
 
-    function jumpToWaitlist(planType) {
-      const badge = document.getElementById("selected-badge");
-      badge.textContent = planType === "founder_preorder_399"
-        ? "Selected: ₹399 / $15 Founder Spot"
-        : "Selected: Free Beta";
-      document.getElementById("waitlist").scrollIntoView({ behavior: "smooth" });
+    heroOpts.forEach((btn) => btn.addEventListener("click", () => setPlan(btn.dataset.plan)));
+    altBtn.addEventListener("click", () => {
+      setPlan(selectedPlan === "founder_preorder_399" ? "free_beta" : "founder_preorder_399");
+    });
+
+    // Live Caption Style Preview Switcher
+    const w1 = document.getElementById("cap-w1");
+    const w2 = document.getElementById("cap-w2");
+    const w3 = document.getElementById("cap-w3");
+    const capBox = document.getElementById("live-caption-preview");
+
+    document.querySelectorAll(".cap-style-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cap-style-btn").forEach((b) => {
+          b.classList.remove("bg-white/15", "text-white");
+          b.classList.add("text-zinc-400");
+        });
+        btn.classList.add("bg-white/15", "text-white");
+        btn.classList.remove("text-zinc-400");
+
+        const mode = btn.dataset.cap;
+        capBox.className = "text-center px-3.5 py-2 rounded-2xl transition-all duration-300";
+        if (mode === "gold") {
+          w2.className = "text-xl font-bold tracking-tight text-amber-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]";
+        } else if (mode === "pill") {
+          capBox.className = "text-center px-4 py-2 rounded-2xl bg-black/75 border border-white/15 backdrop-blur-md transition-all duration-300";
+          w2.className = "text-xl font-bold tracking-tight text-sky-300";
+        } else {
+          w2.className = "text-xl font-bold tracking-tight text-emerald-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]";
+        }
+      });
+    });
+
+    // Comparison Segmented Control
+    const compThumb = document.getElementById("comp-seg-thumb");
+    const tabCloud = document.getElementById("tab-cloud");
+    const tabLocal = document.getElementById("tab-local");
+    const compGrid = document.getElementById("comp-grid");
+
+    function renderComparison(isLocal) {
+      compThumb.classList.toggle("right", isLocal);
+      tabLocal.classList.toggle("text-white", isLocal);
+      tabLocal.classList.toggle("text-zinc-400", !isLocal);
+      tabCloud.classList.toggle("text-white", !isLocal);
+      tabCloud.classList.toggle("text-zinc-400", isLocal);
+
+      compGrid.classList.remove("fade-swap");
+      void compGrid.offsetWidth;
+      compGrid.classList.add("fade-swap");
+
+      if (isLocal) {
+        compGrid.innerHTML = `
+          <div class="liquid-glass-subtle rounded-2xl p-5">
+            <div class="text-xs font-medium text-emerald-300 mb-2">01 · Instant Local Render</div>
+            <p class="text-sm font-semibold text-white">Runs inside your browser tab</p>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">No waiting in cloud render queues and no upload bars. Works even when Wi-Fi is turned off.</p>
+          </div>
+          <div class="liquid-glass-subtle rounded-2xl p-5">
+            <div class="text-xs font-medium text-emerald-300 mb-2">02 · NDA Safe</div>
+            <p class="text-sm font-semibold text-white">Client footage stays on disk</p>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Zero third-party servers ever touch your raw files—no cloud licensing terms over client work.</p>
+          </div>
+          <div class="liquid-glass-subtle rounded-2xl p-5">
+            <div class="text-xs font-medium text-emerald-300 mb-2">03 · Pay Once</div>
+            <p class="text-sm font-semibold text-white">Clean 1080p MP4, zero rent</p>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">No disappearing monthly credits, no forced annual upgrades, and no export watermarks.</p>
+          </div>
+        `;
+      } else {
+        compGrid.innerHTML = `
+          <div class="liquid-glass-subtle rounded-2xl p-5 border-red-400/20">
+            <div class="text-xs font-medium text-rose-300 mb-2">01 · Paywalled Basics</div>
+            <p class="text-sm font-semibold text-white">$19.99–$45/mo for captions</p>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Basic auto-captions sit behind monthly plans; unused credits vanish when you downgrade.</p>
+          </div>
+          <div class="liquid-glass-subtle rounded-2xl p-5 border-red-400/20">
+            <div class="text-xs font-medium text-rose-300 mb-2">02 · Cloud Footage Risk</div>
+            <p class="text-sm font-semibold text-white">Raw clips leave your laptop</p>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Uploading client work grants third-party cloud platforms broad licensing rights.</p>
+          </div>
+          <div class="liquid-glass-subtle rounded-2xl p-5 border-red-400/20">
+            <div class="text-xs font-medium text-rose-300 mb-2">03 · Export Locks</div>
+            <p class="text-sm font-semibold text-white">Watermarks &amp; annual traps</p>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Finish editing, click Export, and hit forced watermarks or annual-only paywalls.</p>
+          </div>
+        `;
+      }
+    }
+
+    tabCloud.addEventListener("click", () => renderComparison(false));
+    tabLocal.addEventListener("click", () => renderComparison(true));
+
+    // Currency Switcher
+    const currThumb = document.getElementById("curr-seg-thumb");
+    const currInrBtn = document.getElementById("curr-inr");
+    const currUsdBtn = document.getElementById("curr-usd");
+    const priceFree = document.getElementById("price-free");
+    const priceFounder = document.getElementById("price-founder");
+    const priceSub = document.getElementById("price-sub");
+    const cardFounderBtn = document.getElementById("card-founder-btn");
+
+    function setCurrency(nextCurr) {
+      currency = nextCurr;
+      const isUsd = nextCurr === "USD";
+      currThumb.classList.toggle("right", isUsd);
+      currInrBtn.classList.toggle("text-white", !isUsd);
+      currInrBtn.classList.toggle("text-zinc-400", isUsd);
+      currUsdBtn.classList.toggle("text-white", isUsd);
+      currUsdBtn.classList.toggle("text-zinc-400", !isUsd);
+
+      priceFree.textContent = isUsd ? "$0" : "₹0";
+      priceFounder.textContent = isUsd ? "$15" : "₹399";
+      priceSub.textContent = isUsd ? "one-time · Cards / Global" : "one-time · UPI / Cards";
+      cardFounderBtn.textContent = isUsd ? "Reserve $15 Founder Spot" : "Reserve ₹399 Founder Spot";
+      setPlan(selectedPlan);
+    }
+
+    currInrBtn.addEventListener("click", () => setCurrency("INR"));
+    currUsdBtn.addEventListener("click", () => setCurrency("USD"));
+    setCurrency(currency);
+
+    // Pricing card buttons scroll smoothly to email input & set plan
+    document.getElementById("card-free-btn").addEventListener("click", () => {
+      setPlan("free_beta");
+      document.getElementById("access").scrollIntoView({ behavior: "smooth" });
       setTimeout(() => document.getElementById("email").focus(), 350);
+    });
+    cardFounderBtn.addEventListener("click", () => {
+      setPlan("founder_preorder_399");
+      document.getElementById("access").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("email").focus(), 350);
+    });
+
+    // Form Submission to Formspree
+    function showStatus(msg, ok = true) {
+      const box = document.getElementById("status-box");
+      box.classList.remove("hidden", "bg-emerald-500/15", "border-emerald-400/30", "text-emerald-200", "bg-rose-500/15", "border-rose-400/30", "text-rose-200");
+      if (ok) {
+        box.classList.add("bg-emerald-500/15", "border-emerald-400/30", "text-emerald-200");
+      } else {
+        box.classList.add("bg-rose-500/15", "border-rose-400/30", "text-rose-200");
+      }
+      box.textContent = msg;
     }
 
-    document.getElementById("hero-founder-btn").addEventListener("click", () => jumpToWaitlist("founder_preorder_399"));
-    document.getElementById("card-founder-btn").addEventListener("click", () => jumpToWaitlist("founder_preorder_399"));
-    document.getElementById("hero-free-btn").addEventListener("click", () => jumpToWaitlist("free_beta"));
-    document.getElementById("card-free-btn").addEventListener("click", () => jumpToWaitlist("free_beta"));
-
-    async function submitPlan(planType) {
+    document.getElementById("waitlist-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
       const emailInput = document.getElementById("email");
-      const painInput = document.getElementById("pain");
-      const freeBtn = document.getElementById("submit-free-btn");
-      const founderBtn = document.getElementById("submit-founder-btn");
-
-      if (!emailInput.checkValidity() || !emailInput.value.trim()) {
-        emailInput.reportValidity();
-        emailInput.focus();
-        return;
-      }
-
       const email = emailInput.value.trim();
-      const pain = painInput.value.trim();
-      const label = planType === "founder_preorder_399" ? "₹399 ($15) Founder Spot" : "Free Beta";
-
-      if (isPlaceholder(CONFIG.WAITLIST_ENDPOINT)) {
-        const saved = JSON.parse(localStorage.getItem("localburn_waitlist") || "[]");
-        saved.push({ email, plan_type: planType, pain, ts: new Date().toISOString() });
-        localStorage.setItem("localburn_waitlist", JSON.stringify(saved));
-        showStatus(`Confirmed! Your ${label} spot is reserved for ${email}.`, true);
-        document.getElementById("waitlist-form").reset();
+      if (!emailInput.checkValidity() || !email) {
+        emailInput.reportValidity();
         return;
       }
 
-      freeBtn.disabled = true;
-      founderBtn.disabled = true;
-      const activeBtn = planType === "founder_preorder_399" ? founderBtn : freeBtn;
-      const origText = activeBtn.textContent;
-      activeBtn.textContent = "Saving...";
+      const origText = primaryBtn.textContent;
+      primaryBtn.disabled = true;
+      primaryBtn.textContent = "Reserving...";
+      const label = selectedPlan === "founder_preorder_399" ? "Founder Pass" : "Free Beta";
 
       try {
         const res = await fetch(CONFIG.WAITLIST_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({ email, plan_type: planType, pain })
+          body: JSON.stringify({ email, plan_type: selectedPlan, currency })
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-        showStatus(`Confirmed! Your ${label} spot is reserved for ${email}. Check your inbox soon.`, true);
-        document.getElementById("waitlist-form").reset();
+        showStatus(`Confirmed. Your ${label} spot is reserved for ${email}.`, true);
+        e.target.reset();
 
-        if (planType === "founder_preorder_399" && !isPlaceholder(CONFIG.PREORDER_PAYMENT_URL)) {
+        if (selectedPlan === "founder_preorder_399" && !isPlaceholder(CONFIG.PREORDER_PAYMENT_URL)) {
           window.open(CONFIG.PREORDER_PAYMENT_URL, "_blank", "noopener,noreferrer");
         }
       } catch (err) {
-        showStatus(`Could not save right now (${err.message}). Please try again in a moment.`, false);
+        showStatus(`Could not save right now (${err.message}). Please try again.`, false);
       } finally {
-        freeBtn.disabled = false;
-        founderBtn.disabled = false;
-        activeBtn.textContent = origText;
+        primaryBtn.disabled = false;
+        primaryBtn.textContent = origText;
       }
-    }
+    });
 
-    document.getElementById("submit-free-btn").addEventListener("click", () => submitPlan("free_beta"));
-    document.getElementById("submit-founder-btn").addEventListener("click", () => submitPlan("founder_preorder_399"));
-    document.getElementById("waitlist-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      submitPlan("founder_preorder_399");
+    // Policy Modal
+    const POLICIES = {
+      privacy: {
+        title: "Privacy Policy",
+        body: "Your videos never leave your browser. All transcription preview and caption rendering run locally on your device with zero server uploads. We only store the email address and selected plan you submit on this waitlist."
+      },
+      terms: {
+        title: "Terms of Use",
+        body: "LocalBurn provides browser-based video captioning software for content you own or have permission to edit. The Founder Pass grants a single user lifetime access to local browser exports."
+      },
+      refund: {
+        title: "Refund Policy",
+        body: "We offer a full 7-day no-questions-asked refund on paid Founder Passes if exports do not work cleanly on your computer or browser. Email tanvi@yourdomain.com with your receipt."
+      }
+    };
+
+    const modal = document.getElementById("policy-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalBody = document.getElementById("modal-body");
+
+    document.querySelectorAll(".policy-link").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = POLICIES[btn.dataset.policy];
+        modalTitle.textContent = p.title;
+        modalBody.textContent = p.body;
+        modal.classList.remove("hidden");
+      });
+    });
+
+    document.getElementById("modal-close").addEventListener("click", () => modal.classList.add("hidden"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.add("hidden");
     });
   </script>
 </body>
