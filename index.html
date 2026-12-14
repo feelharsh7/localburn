@@ -3,126 +3,83 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LocalBurn — Private Browser Auto-Captions &amp; Export</title>
+  <title>LocalBurn — Private Browser Auto-Captions</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
-      background-color: #050608;
-      color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background-color: #f5f5f7;
+      background-image:
+        radial-gradient(ellipse 90% 45% at 50% -8%, rgba(0, 113, 227, 0.07), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 85% 20%, rgba(52, 199, 89, 0.05), transparent 65%);
+      color: #1d1d1f;
       overflow-x: hidden;
     }
 
-    /* Ambient refractive backdrop */
-    .ambient-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 0%, #0d1322 0%, #050608 65%);
+    /* Bright Daylight Liquid Glass */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(32px) saturate(180%);
+      -webkit-backdrop-filter: blur(32px) saturate(180%);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+        0 20px 48px -16px rgba(0, 0, 0, 0.09),
+        0 2px 8px -2px rgba(0, 0, 0, 0.04);
     }
-    .orb {
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(90px);
-      opacity: 0.42;
-      animation: floatOrb 18s ease-in-out infinite alternate;
+    .glass-well {
+      background: rgba(242, 242, 247, 0.78);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
     }
-    .orb-1 {
-      width: 480px; height: 480px;
-      top: -120px; left: -80px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.38), transparent 70%);
-    }
-    .orb-2 {
-      width: 520px; height: 520px;
-      top: 18%; right: -140px;
-      background: radial-gradient(circle, rgba(129, 140, 248, 0.34), transparent 70%);
-      animation-delay: -6s;
-    }
-    .orb-3 {
-      width: 420px; height: 420px;
-      bottom: -100px; left: 28%;
-      background: radial-gradient(circle, rgba(52, 211, 153, 0.24), transparent 70%);
-      animation-delay: -11s;
-    }
-    @keyframes floatOrb {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(28px, -24px, 0) scale(1.08); }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+        0 8px 28px -8px rgba(0, 0, 0, 0.08);
     }
 
-    /* Liquid Glass Surfaces */
-    .liquid-glass {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0.06) 100%);
-      backdrop-filter: blur(28px) saturate(185%);
-      -webkit-backdrop-filter: blur(28px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
-        inset 0 -1px 0 0 rgba(255, 255, 255, 0.05),
-        0 24px 60px -16px rgba(0, 0, 0, 0.65);
-      transition: transform 0.35s var(--ease-spring), border-color 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-spring);
+    /* Tactile Buttons */
+    .btn-primary {
+      background: #1d1d1f;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, box-shadow 0.25s var(--ease-spring);
     }
-    .liquid-glass-subtle {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
-      transition: all 0.3s var(--ease-spring);
-    }
-    .liquid-pill {
-      background: rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.25), 0 12px 32px rgba(0, 0, 0, 0.45);
-    }
-    .liquid-btn {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(229, 231, 235, 0.90) 100%);
-      color: #09090b;
-      box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 1),
-        0 10px 28px -6px rgba(255, 255, 255, 0.22);
-      transition: transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-spring), filter 0.28s ease;
-    }
-    .liquid-btn:hover {
+    .btn-primary:hover {
+      background: #000000;
       transform: translateY(-1px);
-      box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 1),
-        0 14px 34px -6px rgba(255, 255, 255, 0.30);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
-    .liquid-btn:active {
-      transform: scale(0.98);
-    }
-    .liquid-btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
-      transition: all 0.28s var(--ease-spring);
-    }
-    .liquid-btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-    .liquid-btn-ghost:active {
-      transform: scale(0.98);
-    }
+    .btn-primary:active { transform: scale(0.985); }
 
-    /* Segmented sliding control */
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.85);
+      color: #1d1d1f;
+      border: 1px solid rgba(0, 0, 0, 0.10);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04), inset 0 1px 0 #ffffff;
+      transition: all 0.22s var(--ease-spring);
+    }
+    .btn-secondary:hover {
+      background: #ffffff;
+      border-color: rgba(0, 0, 0, 0.18);
+    }
+    .btn-secondary:active { transform: scale(0.985); }
+
+    /* Sliding Segmented Control */
     .seg-track {
       position: relative;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+      background: rgba(118, 118, 128, 0.12);
+      border-radius: 9999px;
+      padding: 3px;
     }
     .seg-thumb {
       position: absolute;
@@ -131,285 +88,255 @@
       left: 3px;
       width: calc(50% - 3px);
       border-radius: 9999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.09) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.25);
-      transition: transform 0.38s var(--ease-spring);
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10), 0 1px 1px rgba(0, 0, 0, 0.04);
+      transition: transform 0.34s var(--ease-spring);
     }
-    .seg-thumb.right {
-      transform: translateX(100%);
-    }
+    .seg-thumb.right { transform: translateX(100%); }
 
-    /* Smooth panel fade */
-    .fade-swap {
-      animation: fadeSwap 0.35s var(--ease-spring);
-    }
-    @keyframes fadeSwap {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    input[type="range"] {
+      accent-color: #1d1d1f;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-white selection:text-zinc-950">
+<body class="antialiased selection:bg-[#0071e3] selection:text-white">
 
-  <div class="ambient-canvas" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
-
-  <!-- Floating Liquid Glass Navigation -->
+  <!-- Clean Floating Studio Header -->
   <header class="sticky top-4 z-40 px-4">
-    <nav class="max-w-4xl mx-auto liquid-pill rounded-full px-3 py-2 flex items-center justify-between gap-3">
-      <a href="#" class="flex items-center gap-2.5 pl-1.5">
-        <span class="h-7 w-7 rounded-full bg-white text-zinc-950 flex items-center justify-center shadow-sm">
+    <nav class="max-w-5xl mx-auto glass-nav rounded-full px-4 py-2 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2">
+        <span class="h-6 w-6 rounded-lg bg-[#1d1d1f] text-white flex items-center justify-center">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 10h8v-2H8v2zm0-4h5V8H8v2z"/>
+            <path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zm4 9h8v-2H8v2zm0-4h5V8H8v2z"/>
           </svg>
         </span>
-        <span class="font-semibold tracking-tight text-sm text-white">LocalBurn</span>
+        <span class="font-semibold tracking-tight text-sm text-[#1d1d1f]">LocalBurn</span>
       </a>
 
-      <div class="hidden sm:flex items-center gap-6 text-xs font-medium text-zinc-300">
-        <a href="#experience" class="hover:text-white transition">Experience</a>
-        <a href="#pricing" class="hover:text-white transition">Pricing</a>
-        <span class="inline-flex items-center gap-1.5 text-emerald-300/90">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+      <div class="hidden sm:flex items-center gap-5 text-xs font-medium text-[#6e6e73]">
+        <a href="#studio" class="hover:text-[#1d1d1f] transition">Interactive Studio</a>
+        <a href="#pricing" class="hover:text-[#1d1d1f] transition">Pricing</a>
+        <span class="inline-flex items-center gap-1.5 text-emerald-700 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
           0 KB uploaded
         </span>
       </div>
 
-      <a href="#access" class="liquid-btn rounded-full px-4 py-1.5 text-xs font-semibold">
+      <a href="#waitlist" class="btn-primary rounded-full px-4 py-1.5 text-xs font-medium">
         Get Access
       </a>
     </nav>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6">
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 space-y-16">
 
-    <!-- Hero: Immediate Studio Feel + 1-Step Access -->
-    <section class="pt-12 pb-14 sm:pt-16 sm:pb-20 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 liquid-glass-subtle rounded-full px-3.5 py-1.5 text-xs text-zinc-200">
-          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Private browser engine · Works offline
-        </div>
-
-        <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.03em] text-white leading-[1.07]">
-          Burn captions locally.
-          <span class="block text-zinc-400 font-medium mt-1">Never rent your own exports.</span>
+    <!-- App-First Interactive Hero -->
+    <section id="studio" class="space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <h1 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#1d1d1f] leading-[1.08]">
+          Private video captions, rendered in your browser.
         </h1>
-
-        <p class="text-base sm:text-lg text-zinc-300/90 max-w-xl leading-relaxed font-normal">
-          Drop a vertical clip, style crisp Reels captions, and export 1080p right inside your browser tab. Zero monthly subscription, zero watermarks, and zero client footage uploaded to third-party servers.
+        <p class="text-base sm:text-lg text-[#6e6e73] leading-relaxed">
+          Type a line or drop a clip below to test the local caption engine. Zero cloud uploads, zero watermarks, and no monthly subscription.
         </p>
-
-        <!-- Familiar 1-Step Inline Access Bar -->
-        <div id="access" class="liquid-glass rounded-3xl p-4 sm:p-5 max-w-xl space-y-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-medium text-zinc-300">Choose your early access pass</span>
-            <!-- Sliding Plan Pill -->
-            <div class="seg-track rounded-full p-1 inline-grid grid-cols-2 w-60 text-xs font-medium">
-              <div id="hero-seg-thumb" class="seg-thumb right"></div>
-              <button type="button" data-plan="free_beta" class="hero-plan-opt relative z-10 py-1.5 text-center text-zinc-400 transition">
-                Free Beta
-              </button>
-              <button type="button" data-plan="founder_preorder_399" class="hero-plan-opt relative z-10 py-1.5 text-center text-white transition">
-                ₹399 Founder
-              </button>
-            </div>
-          </div>
-
-          <form id="waitlist-form" class="flex flex-col sm:flex-row gap-2.5">
-            <input id="email" name="email" type="email" required placeholder="Enter your email..."
-              class="flex-1 rounded-2xl bg-black/40 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-white/40 transition" />
-            <button id="primary-submit-btn" type="submit"
-              class="liquid-btn rounded-2xl px-6 py-3 text-sm font-semibold whitespace-nowrap">
-              Reserve ₹399 Spot
-            </button>
-          </form>
-
-          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-400 px-1">
-            <span id="plan-hint">One-time ₹399 ($15 USD) lifetime pass · First 50 Founders</span>
-            <button id="alt-submit-btn" type="button" class="underline decoration-white/25 hover:text-white transition">
-              Or join Free Beta instead
-            </button>
-          </div>
-
-          <div id="status-box" class="hidden rounded-2xl px-4 py-3 text-xs font-medium border"></div>
-        </div>
       </div>
 
-      <!-- Right: Tactile Liquid-Glass Studio Preview (Feels Familiar Immediately) -->
-      <div class="lg:col-span-5 flex justify-center">
-        <div class="liquid-glass rounded-[34px] p-3.5 w-full max-w-[330px]">
-          <!-- Window Top Controls -->
-          <div class="flex items-center justify-between px-2 pb-3">
-            <div class="flex items-center gap-1.5">
-              <span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
-            </div>
-            <span class="text-[11px] font-medium text-emerald-300 bg-emerald-400/10 border border-emerald-400/20 px-2.5 py-0.5 rounded-full">
-              0 KB Uploaded
+      <!-- Interactive App Workbench (Glass Window) -->
+      <div class="glass-panel rounded-[28px] p-4 sm:p-6">
+        <!-- macOS-style Window Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-black/[0.06]">
+          <div class="flex items-center gap-2">
+            <span class="h-3 w-3 rounded-full bg-[#ff5f57]"></span>
+            <span class="h-3 w-3 rounded-full bg-[#febc2e]"></span>
+            <span class="h-3 w-3 rounded-full bg-[#28c840]"></span>
+            <span class="ml-2 text-xs font-medium text-[#6e6e73]">LocalBurn Studio · Live Preview</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="btn-secondary rounded-full px-3.5 py-1.5 text-xs font-medium cursor-pointer">
+              <input id="video-upload" type="file" accept="video/mp4,video/quicktime,video/webm,video/*" class="hidden" />
+              Drop your MP4
+            </label>
+            <span id="network-badge" class="text-[11px] font-medium text-emerald-700 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">
+              0 KB sent to server
             </span>
           </div>
+        </div>
 
-          <!-- 9:16 Live Preview Frame -->
-          <div class="relative aspect-[9/14] rounded-[24px] overflow-hidden bg-gradient-to-b from-slate-900 via-zinc-900 to-black border border-white/10 flex flex-col justify-between p-4">
-            <div class="flex items-center justify-between text-[10px] text-zinc-400">
-              <span>clip_04_final.mp4</span>
-              <span>1080p · 30fps</span>
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Familiar Editor Controls -->
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="live-text" class="text-xs font-semibold text-[#1d1d1f]">Caption Text</label>
+                <div class="flex gap-1.5">
+                  <button type="button" data-sample="Stop paying $20/mo just for captions" class="sample-chip text-[11px] px-2.5 py-0.5 rounded-full bg-black/[0.05] hover:bg-black/[0.10] text-[#1d1d1f] transition">
+                    Hook 1
+                  </button>
+                  <button type="button" data-sample="Zero client footage leaves your laptop" class="sample-chip text-[11px] px-2.5 py-0.5 rounded-full bg-black/[0.05] hover:bg-black/[0.10] text-[#1d1d1f] transition">
+                    NDA Safe
+                  </button>
+                </div>
+              </div>
+              <input id="live-text" type="text" value="Stop paying $20/mo just for captions"
+                class="w-full rounded-2xl bg-white/90 border border-black/10 px-4 py-3 text-sm text-[#1d1d1f] focus:outline-none focus:border-[#0071e3] shadow-sm transition" />
             </div>
 
-            <!-- Subtle waveform visual -->
-            <div class="my-auto flex flex-col items-center gap-6">
-              <div class="flex items-end gap-1 h-8 opacity-45" aria-hidden="true">
-                <span class="w-1 bg-white rounded-full h-3 animate-pulse"></span>
-                <span class="w-1 bg-white rounded-full h-7 animate-pulse" style="animation-delay:0.1s"></span>
-                <span class="w-1 bg-white rounded-full h-5 animate-pulse" style="animation-delay:0.2s"></span>
-                <span class="w-1 bg-white rounded-full h-8 animate-pulse" style="animation-delay:0.3s"></span>
-                <span class="w-1 bg-white rounded-full h-4 animate-pulse" style="animation-delay:0.15s"></span>
-                <span class="w-1 bg-white rounded-full h-6 animate-pulse" style="animation-delay:0.25s"></span>
-              </div>
-
-              <!-- Live Adaptive Caption Box -->
-              <div id="live-caption-preview" class="text-center px-3 py-2 transition-all duration-300">
-                <span id="cap-w1" class="text-xl font-bold tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">ZERO</span>
-                <span id="cap-w2" class="text-xl font-bold tracking-tight text-amber-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]"> CLOUD</span>
-                <span id="cap-w3" class="text-xl font-bold tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]"> UPLOAD</span>
+            <!-- Style Picker -->
+            <div>
+              <span class="block text-xs font-semibold text-[#1d1d1f] mb-2">Caption Style</span>
+              <div class="grid grid-cols-3 gap-2.5">
+                <button type="button" data-style="gold" class="style-opt rounded-2xl py-2.5 px-3 text-xs font-semibold bg-[#1d1d1f] text-white shadow-sm transition">
+                  Creator Gold
+                </button>
+                <button type="button" data-style="pill" class="style-opt rounded-2xl py-2.5 px-3 text-xs font-semibold btn-secondary">
+                  Clean Pill
+                </button>
+                <button type="button" data-style="white" class="style-opt rounded-2xl py-2.5 px-3 text-xs font-semibold btn-secondary">
+                  Studio White
+                </button>
               </div>
             </div>
 
-            <!-- Interactive Style Switcher inside the glass frame -->
-            <div class="liquid-glass-subtle rounded-2xl p-1.5 grid grid-cols-3 gap-1 text-[11px] font-medium">
-              <button type="button" data-cap="gold" class="cap-style-btn rounded-xl py-1.5 bg-white/15 text-white transition">Gold</button>
-              <button type="button" data-cap="pill" class="cap-style-btn rounded-xl py-1.5 text-zinc-400 hover:text-white transition">Clean Pill</button>
-              <button type="button" data-cap="mint" class="cap-style-btn rounded-xl py-1.5 text-zinc-400 hover:text-white transition">Mint</button>
+            <!-- Sliders -->
+            <div class="glass-well rounded-2xl p-4 grid sm:grid-cols-2 gap-4">
+              <div>
+                <div class="flex justify-between text-xs text-[#6e6e73] mb-1.5">
+                  <span>Text Size</span>
+                  <span id="size-readout" class="font-medium text-[#1d1d1f]">24px</span>
+                </div>
+                <input id="size-slider" type="range" min="18" max="34" value="24" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs text-[#6e6e73] mb-1.5">
+                  <span>Vertical Position</span>
+                  <span id="pos-readout" class="font-medium text-[#1d1d1f]">72%</span>
+                </div>
+                <input id="pos-slider" type="range" min="25" max="84" value="72" class="w-full" />
+              </div>
+            </div>
+
+            <!-- Built-In Signup Bar Right Inside the Studio -->
+            <div id="waitlist" class="glass-well rounded-2xl p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[#1d1d1f]">Save your spot for full 1080p export</span>
+                <div class="seg-track inline-grid grid-cols-2 w-56 text-xs font-medium">
+                  <div id="plan-thumb" class="seg-thumb right"></div>
+                  <button type="button" data-plan="free_beta" class="plan-opt relative z-10 py-1 text-center text-[#6e6e73] transition">Free Beta</button>
+                  <button type="button" data-plan="founder_preorder_399" class="plan-opt relative z-10 py-1 text-center text-[#1d1d1f] transition">₹399 Founder</button>
+                </div>
+              </div>
+
+              <form id="waitlist-form" class="flex flex-col sm:flex-row gap-2">
+                <input id="email" name="email" type="email" required placeholder="you@gmail.com"
+                  class="flex-1 rounded-xl bg-white border border-black/10 px-3.5 py-2.5 text-sm text-[#1d1d1f] placeholder:text-[#86868b] focus:outline-none focus:border-[#0071e3]" />
+                <button id="submit-btn" type="submit" class="btn-primary rounded-xl px-5 py-2.5 text-sm font-medium whitespace-nowrap">
+                  Reserve ₹399 Spot
+                </button>
+              </form>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6e6e73]">
+                <span id="plan-note">One-time ₹399 ($15 USD) lifetime pass · First 50 Founders</span>
+                <button id="switch-plan-link" type="button" class="underline decoration-black/25 hover:text-[#1d1d1f] transition">
+                  Or join Free Beta
+                </button>
+              </div>
+              <div id="status-box" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-medium border"></div>
+            </div>
+          </div>
+
+          <!-- Right: Clean 9:16 Live Video Preview -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-[290px] aspect-[9/15] rounded-[24px] overflow-hidden bg-[#111318] shadow-xl border border-black/10">
+              <video id="preview-video" playsinline muted loop class="hidden absolute inset-0 w-full h-full object-cover"></video>
+
+              <!-- Default calm studio backdrop when no MP4 is dropped -->
+              <div id="studio-backdrop" class="absolute inset-0 bg-gradient-to-b from-[#1f2430] via-[#141720] to-[#0b0d12] flex flex-col items-center justify-center p-6">
+                <div class="w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white/80 mb-3">
+                  <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+                <span class="text-[11px] text-white/50 font-medium">9:16 Vertical Preview</span>
+              </div>
+
+              <!-- Live Positioned Caption Overlay -->
+              <div id="caption-overlay" class="absolute left-3 right-3 -translate-y-1/2 text-center pointer-events-none transition-all duration-150" style="top: 72%;">
+                <span id="caption-render" class="inline-block font-extrabold uppercase tracking-tight leading-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]" style="font-size: 24px;">
+                  Stop paying $20/mo <span class="text-[#ffd60a]">just for captions</span>
+                </span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Smooth Segmented Experience Comparison -->
-    <section id="experience" class="py-12">
-      <div class="liquid-glass rounded-[32px] p-6 sm:p-9">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-          <div>
-            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Built to feel effortless from day one</h2>
-            <p class="text-sm text-zinc-400 mt-1">Switch between what cloud apps do and how LocalBurn handles your clip.</p>
-          </div>
-
-          <div class="seg-track rounded-full p-1 inline-grid grid-cols-2 w-64 text-xs font-medium self-start">
-            <div id="comp-seg-thumb" class="seg-thumb right"></div>
-            <button id="tab-cloud" type="button" class="relative z-10 py-2 text-zinc-400 transition">Cloud Editors</button>
-            <button id="tab-local" type="button" class="relative z-10 py-2 text-white transition">LocalBurn</button>
-          </div>
-        </div>
-
-        <div id="comp-grid" class="grid md:grid-cols-3 gap-4 fade-swap">
-          <div class="liquid-glass-subtle rounded-2xl p-5">
-            <div class="text-xs font-medium text-emerald-300 mb-2">01 · Instant Local Render</div>
-            <p class="text-sm font-semibold text-white">Runs inside your browser tab</p>
-            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">No waiting in cloud render queues and no upload bars. Works even when Wi-Fi is turned off.</p>
-          </div>
-          <div class="liquid-glass-subtle rounded-2xl p-5">
-            <div class="text-xs font-medium text-emerald-300 mb-2">02 · NDA Safe</div>
-            <p class="text-sm font-semibold text-white">Client footage stays on disk</p>
-            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Zero third-party servers ever touch your raw files—no cloud licensing terms over client work.</p>
-          </div>
-          <div class="liquid-glass-subtle rounded-2xl p-5">
-            <div class="text-xs font-medium text-emerald-300 mb-2">03 · Pay Once</div>
-            <p class="text-sm font-semibold text-white">Clean 1080p MP4, zero rent</p>
-            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">No disappearing monthly credits, no forced annual upgrades, and no export watermarks.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Adaptive Pricing Section -->
-    <section id="pricing" class="py-12 pb-20">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+    <!-- Compact 2-Card Pricing -->
+    <section id="pricing" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Simple pricing. Adaptive to your region.</h2>
-          <p class="text-sm text-zinc-400 mt-1">Lock in the Founder Pass once. Keep local exports forever.</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1d1d1f]">Pay once. Own your exports.</h2>
+          <p class="text-sm text-[#6e6e73] mt-1">No recurring credit burn, no forced upgrades.</p>
         </div>
 
-        <!-- Currency Switcher -->
-        <div class="seg-track rounded-full p-1 inline-grid grid-cols-2 w-52 text-xs font-medium self-start">
-          <div id="curr-seg-thumb" class="seg-thumb"></div>
-          <button id="curr-inr" type="button" class="relative z-10 py-1.5 text-white transition">India (₹)</button>
-          <button id="curr-usd" type="button" class="relative z-10 py-1.5 text-zinc-400 transition">Global ($)</button>
+        <div class="seg-track inline-grid grid-cols-2 w-48 text-xs font-medium self-start">
+          <div id="curr-thumb" class="seg-thumb"></div>
+          <button id="curr-inr" type="button" class="relative z-10 py-1.5 text-[#1d1d1f] transition">India (₹)</button>
+          <button id="curr-usd" type="button" class="relative z-10 py-1.5 text-[#6e6e73] transition">Global ($)</button>
         </div>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6">
-        <!-- Free Beta Card -->
-        <div class="liquid-glass-subtle rounded-[28px] p-7 flex flex-col justify-between">
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="glass-panel rounded-3xl p-7 flex flex-col justify-between">
           <div>
-            <div class="text-xs font-medium text-zinc-400">Free Beta</div>
-            <div id="price-free" class="mt-2 text-3xl font-semibold tracking-tight text-white">₹0</div>
-            <p class="text-xs text-zinc-400 mt-1">Test the full local engine on your own clips.</p>
-            <ul class="mt-6 space-y-2.5 text-sm text-zinc-300">
-              <li>Local browser transcription &amp; preview</li>
-              <li>Up to 3 clean 720p exports per day</li>
-              <li>0 KB uploaded — works offline</li>
-            </ul>
+            <span class="text-xs font-semibold text-[#6e6e73]">Free Beta</span>
+            <div id="price-free" class="mt-2 text-3xl font-semibold text-[#1d1d1f]">₹0</div>
+            <p class="text-sm text-[#6e6e73] mt-2">Local browser transcription, preview, and up to 3 clean 720p exports per day.</p>
           </div>
-          <button id="card-free-btn" type="button" class="liquid-btn-ghost mt-8 w-full rounded-2xl py-3 text-sm font-medium text-white">
+          <button id="card-free-btn" type="button" class="btn-secondary mt-7 w-full rounded-2xl py-3 text-sm font-medium">
             Join Free Beta
           </button>
         </div>
 
-        <!-- Founder Pass Card -->
-        <div class="liquid-glass rounded-[28px] p-7 flex flex-col justify-between relative">
-          <span class="absolute top-6 right-6 text-[11px] font-medium px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white">
-            First 50 Founders
-          </span>
+        <div class="glass-panel rounded-3xl p-7 flex flex-col justify-between ring-1 ring-black/10">
           <div>
-            <div class="text-xs font-medium text-sky-300">Founder Pass · Lifetime</div>
-            <div class="mt-2 flex items-baseline gap-2.5">
-              <span id="price-founder" class="text-3xl font-semibold tracking-tight text-white">₹399</span>
-              <span id="price-sub" class="text-xs text-zinc-400">one-time · UPI / Cards</span>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#0071e3]">Founder Pass · Lifetime</span>
+              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-black/[0.06] text-[#1d1d1f]">First 50 Founders</span>
             </div>
-            <p class="text-xs text-zinc-400 mt-1">Every preset and unlimited local HD/4K exports.</p>
-            <ul class="mt-6 space-y-2.5 text-sm text-zinc-200">
-              <li>Unlimited 1080p / 4K watermark-free burn-in</li>
-              <li>Bold Reels &amp; Shorts word-highlight styles</li>
-              <li>Hinglish + English local caption models</li>
-              <li>Zero recurring monthly subscription</li>
-            </ul>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span id="price-founder" class="text-3xl font-semibold text-[#1d1d1f]">₹399</span>
+              <span id="price-sub" class="text-xs text-[#6e6e73]">one-time · UPI / Cards</span>
+            </div>
+            <p class="text-sm text-[#6e6e73] mt-2">Unlimited 1080p/4K watermark-free burn-in, all Reels presets, and Hinglish + English local models.</p>
           </div>
-          <button id="card-founder-btn" type="button" class="liquid-btn mt-8 w-full rounded-2xl py-3 text-sm font-semibold">
+          <button id="card-founder-btn" type="button" class="btn-primary mt-7 w-full rounded-2xl py-3 text-sm font-medium">
             Reserve ₹399 Founder Spot
           </button>
         </div>
       </div>
     </section>
+
   </main>
 
-  <!-- Minimalist Footer -->
-  <footer class="border-t border-white/10 py-8 px-4 sm:px-6">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
-      <span>© 2026 LocalBurn · 0 KB uploaded · Contact: <span class="text-zinc-200 select-all">tanvi@yourdomain.com</span></span>
+  <!-- Minimal Apple-style Footer -->
+  <footer class="border-t border-black/[0.07] py-8 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6e6e73]">
+      <span>© 2026 LocalBurn · Videos never leave your browser · Contact: <span class="text-[#1d1d1f] select-all">tanvi@yourdomain.com</span></span>
       <div class="flex items-center gap-5">
-        <button type="button" data-policy="privacy" class="policy-link hover:text-white transition">Privacy Policy</button>
-        <button type="button" data-policy="terms" class="policy-link hover:text-white transition">Terms of Use</button>
-        <button type="button" data-policy="refund" class="policy-link hover:text-white transition">Refund Policy</button>
+        <button type="button" data-policy="privacy" class="policy-link hover:text-[#1d1d1f] transition">Privacy Policy</button>
+        <button type="button" data-policy="terms" class="policy-link hover:text-[#1d1d1f] transition">Terms</button>
+        <button type="button" data-policy="refund" class="policy-link hover:text-[#1d1d1f] transition">Refund Policy</button>
       </div>
     </div>
   </footer>
 
-  <!-- Liquid Glass Policy Sheet Modal -->
-  <div id="policy-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
-    <div class="liquid-glass rounded-3xl max-w-md w-full p-6 space-y-4 fade-swap">
+  <!-- Light Liquid-Glass Policy Sheet -->
+  <div id="policy-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/25 backdrop-blur-sm">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 space-y-3">
       <div class="flex items-center justify-between">
-        <h3 id="modal-title" class="text-base font-semibold text-white">Policy</h3>
-        <button id="modal-close" type="button" class="h-7 w-7 rounded-full bg-white/10 hover:bg-white/20 text-xs text-white flex items-center justify-center transition">✕</button>
+        <h3 id="modal-title" class="text-base font-semibold text-[#1d1d1f]">Policy</h3>
+        <button id="modal-close" type="button" class="h-7 w-7 rounded-full bg-black/[0.06] hover:bg-black/[0.12] text-xs text-[#1d1d1f] flex items-center justify-center transition">✕</button>
       </div>
-      <p id="modal-body" class="text-sm text-zinc-300 leading-relaxed"></p>
+      <p id="modal-body" class="text-sm text-[#424245] leading-relaxed"></p>
     </div>
   </div>
 
@@ -426,178 +353,158 @@
       return !val || val.includes("REPLACE_WITH_");
     }
 
-    // State
+    // Live Interactive Studio State
+    let activeStyle = "gold";
     let selectedPlan = "founder_preorder_399";
     let currency = navigator.language && !navigator.language.includes("IN") ? "USD" : "INR";
 
-    // Hero Plan Segmented Control
-    const heroThumb = document.getElementById("hero-seg-thumb");
-    const heroOpts = document.querySelectorAll(".hero-plan-opt");
-    const primaryBtn = document.getElementById("primary-submit-btn");
-    const altBtn = document.getElementById("alt-submit-btn");
-    const planHint = document.getElementById("plan-hint");
+    const liveText = document.getElementById("live-text");
+    const captionRender = document.getElementById("caption-render");
+    const captionOverlay = document.getElementById("caption-overlay");
+    const sizeSlider = document.getElementById("size-slider");
+    const posSlider = document.getElementById("pos-slider");
+
+    function updateCaptionPreview() {
+      const raw = liveText.value.trim() || "Your captions appear here";
+      const words = raw.split(/\s+/);
+      const splitIdx = Math.max(1, Math.floor(words.length / 2));
+      const firstHalf = words.slice(0, splitIdx).join(" ");
+      const secondHalf = words.slice(splitIdx).join(" ");
+
+      captionRender.style.fontSize = `${sizeSlider.value}px`;
+      captionOverlay.style.top = `${posSlider.value}%`;
+
+      if (activeStyle === "gold") {
+        captionRender.className = "inline-block font-extrabold uppercase tracking-tight leading-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]";
+        captionRender.innerHTML = `${escapeHtml(firstHalf)} <span class="text-[#ffd60a]">${escapeHtml(secondHalf)}</span>`;
+      } else if (activeStyle === "pill") {
+        captionRender.className = "inline-block font-semibold tracking-tight leading-snug text-white bg-black/75 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-white/20";
+        captionRender.textContent = raw;
+      } else {
+        captionRender.className = "inline-block font-bold tracking-tight leading-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]";
+        captionRender.textContent = raw;
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+    }
+
+    liveText.addEventListener("input", updateCaptionPreview);
+    document.querySelectorAll(".sample-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        liveText.value = chip.dataset.sample;
+        updateCaptionPreview();
+      });
+    });
+
+    document.querySelectorAll(".style-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeStyle = btn.dataset.style;
+        document.querySelectorAll(".style-opt").forEach((b) => {
+          b.className = "style-opt rounded-2xl py-2.5 px-3 text-xs font-semibold btn-secondary";
+        });
+        btn.className = "style-opt rounded-2xl py-2.5 px-3 text-xs font-semibold bg-[#1d1d1f] text-white shadow-sm transition";
+        updateCaptionPreview();
+      });
+    });
+
+    sizeSlider.addEventListener("input", () => {
+      document.getElementById("size-readout").textContent = `${sizeSlider.value}px`;
+      updateCaptionPreview();
+    });
+    posSlider.addEventListener("input", () => {
+      document.getElementById("pos-readout").textContent = `${posSlider.value}%`;
+      updateCaptionPreview();
+    });
+
+    // Drop real MP4 into the studio preview (0 KB uploaded)
+    document.getElementById("video-upload").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const vid = document.getElementById("preview-video");
+      vid.src = URL.createObjectURL(file);
+      vid.classList.remove("hidden");
+      document.getElementById("studio-backdrop").classList.add("hidden");
+      vid.play();
+      document.getElementById("network-badge").textContent = `${file.name.slice(0, 18)} · 0 KB uploaded`;
+    });
+
+    // Plan & Currency Toggles
+    const planThumb = document.getElementById("plan-thumb");
+    const planOpts = document.querySelectorAll(".plan-opt");
+    const submitBtn = document.getElementById("submit-btn");
+    const planNote = document.getElementById("plan-note");
+    const switchLink = document.getElementById("switch-plan-link");
 
     function setPlan(planType) {
       selectedPlan = planType;
       const isFounder = planType === "founder_preorder_399";
-      heroThumb.classList.toggle("right", isFounder);
-      heroOpts.forEach((btn) => {
-        const active = btn.dataset.plan === planType;
-        btn.classList.toggle("text-white", active);
-        btn.classList.toggle("text-zinc-400", !active);
+      planThumb.classList.toggle("right", isFounder);
+      planOpts.forEach((b) => {
+        const active = b.dataset.plan === planType;
+        b.classList.toggle("text-[#1d1d1f]", active);
+        b.classList.toggle("text-[#6e6e73]", !active);
       });
       if (isFounder) {
-        primaryBtn.textContent = currency === "INR" ? "Reserve ₹399 Spot" : "Reserve $15 Spot";
-        planHint.textContent = "One-time ₹399 ($15 USD) lifetime pass · First 50 Founders";
-        altBtn.textContent = "Or join Free Beta instead";
+        submitBtn.textContent = currency === "INR" ? "Reserve ₹399 Spot" : "Reserve $15 Spot";
+        planNote.textContent = "One-time ₹399 ($15 USD) lifetime pass · First 50 Founders";
+        switchLink.textContent = "Or join Free Beta";
       } else {
-        primaryBtn.textContent = "Join Free Beta";
-        planHint.textContent = "Free early access · Test local exports with 0 KB uploaded";
-        altBtn.textContent = "Switch to ₹399 Founder Pass";
+        submitBtn.textContent = "Join Free Beta";
+        planNote.textContent = "Free early access · Up to 3 local exports/day";
+        switchLink.textContent = "Switch to ₹399 Founder Pass";
       }
     }
 
-    heroOpts.forEach((btn) => btn.addEventListener("click", () => setPlan(btn.dataset.plan)));
-    altBtn.addEventListener("click", () => {
+    planOpts.forEach((b) => b.addEventListener("click", () => setPlan(b.dataset.plan)));
+    switchLink.addEventListener("click", () => {
       setPlan(selectedPlan === "founder_preorder_399" ? "free_beta" : "founder_preorder_399");
     });
 
-    // Live Caption Style Preview Switcher
-    const w1 = document.getElementById("cap-w1");
-    const w2 = document.getElementById("cap-w2");
-    const w3 = document.getElementById("cap-w3");
-    const capBox = document.getElementById("live-caption-preview");
+    const currThumb = document.getElementById("curr-thumb");
+    const currInr = document.getElementById("curr-inr");
+    const currUsd = document.getElementById("curr-usd");
 
-    document.querySelectorAll(".cap-style-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".cap-style-btn").forEach((b) => {
-          b.classList.remove("bg-white/15", "text-white");
-          b.classList.add("text-zinc-400");
-        });
-        btn.classList.add("bg-white/15", "text-white");
-        btn.classList.remove("text-zinc-400");
-
-        const mode = btn.dataset.cap;
-        capBox.className = "text-center px-3.5 py-2 rounded-2xl transition-all duration-300";
-        if (mode === "gold") {
-          w2.className = "text-xl font-bold tracking-tight text-amber-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]";
-        } else if (mode === "pill") {
-          capBox.className = "text-center px-4 py-2 rounded-2xl bg-black/75 border border-white/15 backdrop-blur-md transition-all duration-300";
-          w2.className = "text-xl font-bold tracking-tight text-sky-300";
-        } else {
-          w2.className = "text-xl font-bold tracking-tight text-emerald-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]";
-        }
-      });
-    });
-
-    // Comparison Segmented Control
-    const compThumb = document.getElementById("comp-seg-thumb");
-    const tabCloud = document.getElementById("tab-cloud");
-    const tabLocal = document.getElementById("tab-local");
-    const compGrid = document.getElementById("comp-grid");
-
-    function renderComparison(isLocal) {
-      compThumb.classList.toggle("right", isLocal);
-      tabLocal.classList.toggle("text-white", isLocal);
-      tabLocal.classList.toggle("text-zinc-400", !isLocal);
-      tabCloud.classList.toggle("text-white", !isLocal);
-      tabCloud.classList.toggle("text-zinc-400", isLocal);
-
-      compGrid.classList.remove("fade-swap");
-      void compGrid.offsetWidth;
-      compGrid.classList.add("fade-swap");
-
-      if (isLocal) {
-        compGrid.innerHTML = `
-          <div class="liquid-glass-subtle rounded-2xl p-5">
-            <div class="text-xs font-medium text-emerald-300 mb-2">01 · Instant Local Render</div>
-            <p class="text-sm font-semibold text-white">Runs inside your browser tab</p>
-            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">No waiting in cloud render queues and no upload bars. Works even when Wi-Fi is turned off.</p>
-          </div>
-          <div class="liquid-glass-subtle rounded-2xl p-5">
-            <div class="text-xs font-medium text-emerald-300 mb-2">02 · NDA Safe</div>
-            <p class="text-sm font-semibold text-white">Client footage stays on disk</p>
-            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Zero third-party servers ever touch your raw files—no cloud licensing terms over client work.</p>
-          </div>
-          <div class="liquid-glass-subtle rounded-2xl p-5">
-            <div class="text-xs font-medium text-emerald-300 mb-2">03 · Pay Once</div>
-            <p class="text-sm font-semibold text-white">Clean 1080p MP4, zero rent</p>
-            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">No disappearing monthly credits, no forced annual upgrades, and no export watermarks.</p>
-          </div>
-        `;
-      } else {
-        compGrid.innerHTML = `
-          <div class="liquid-glass-subtle rounded-2xl p-5 border-red-400/20">
-            <div class="text-xs font-medium text-rose-300 mb-2">01 · Paywalled Basics</div>
-            <p class="text-sm font-semibold text-white">$19.99–$45/mo for captions</p>
-            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Basic auto-captions sit behind monthly plans; unused credits vanish when you downgrade.</p>
-          </div>
-          <div class="liquid-glass-subtle rounded-2xl p-5 border-red-400/20">
-            <div class="text-xs font-medium text-rose-300 mb-2">02 · Cloud Footage Risk</div>
-            <p class="text-sm font-semibold text-white">Raw clips leave your laptop</p>
-            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Uploading client work grants third-party cloud platforms broad licensing rights.</p>
-          </div>
-          <div class="liquid-glass-subtle rounded-2xl p-5 border-red-400/20">
-            <div class="text-xs font-medium text-rose-300 mb-2">03 · Export Locks</div>
-            <p class="text-sm font-semibold text-white">Watermarks &amp; annual traps</p>
-            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Finish editing, click Export, and hit forced watermarks or annual-only paywalls.</p>
-          </div>
-        `;
-      }
-    }
-
-    tabCloud.addEventListener("click", () => renderComparison(false));
-    tabLocal.addEventListener("click", () => renderComparison(true));
-
-    // Currency Switcher
-    const currThumb = document.getElementById("curr-seg-thumb");
-    const currInrBtn = document.getElementById("curr-inr");
-    const currUsdBtn = document.getElementById("curr-usd");
-    const priceFree = document.getElementById("price-free");
-    const priceFounder = document.getElementById("price-founder");
-    const priceSub = document.getElementById("price-sub");
-    const cardFounderBtn = document.getElementById("card-founder-btn");
-
-    function setCurrency(nextCurr) {
-      currency = nextCurr;
-      const isUsd = nextCurr === "USD";
+    function setCurrency(next) {
+      currency = next;
+      const isUsd = next === "USD";
       currThumb.classList.toggle("right", isUsd);
-      currInrBtn.classList.toggle("text-white", !isUsd);
-      currInrBtn.classList.toggle("text-zinc-400", isUsd);
-      currUsdBtn.classList.toggle("text-white", isUsd);
-      currUsdBtn.classList.toggle("text-zinc-400", !isUsd);
+      currInr.classList.toggle("text-[#1d1d1f]", !isUsd);
+      currInr.classList.toggle("text-[#6e6e73]", isUsd);
+      currUsd.classList.toggle("text-[#1d1d1f]", isUsd);
+      currUsd.classList.toggle("text-[#6e6e73]", !isUsd);
 
-      priceFree.textContent = isUsd ? "$0" : "₹0";
-      priceFounder.textContent = isUsd ? "$15" : "₹399";
-      priceSub.textContent = isUsd ? "one-time · Cards / Global" : "one-time · UPI / Cards";
-      cardFounderBtn.textContent = isUsd ? "Reserve $15 Founder Spot" : "Reserve ₹399 Founder Spot";
+      document.getElementById("price-free").textContent = isUsd ? "$0" : "₹0";
+      document.getElementById("price-founder").textContent = isUsd ? "$15" : "₹399";
+      document.getElementById("price-sub").textContent = isUsd ? "one-time · Cards / Global" : "one-time · UPI / Cards";
+      document.getElementById("card-founder-btn").textContent = isUsd ? "Reserve $15 Founder Spot" : "Reserve ₹399 Founder Spot";
       setPlan(selectedPlan);
     }
 
-    currInrBtn.addEventListener("click", () => setCurrency("INR"));
-    currUsdBtn.addEventListener("click", () => setCurrency("USD"));
+    currInr.addEventListener("click", () => setCurrency("INR"));
+    currUsd.addEventListener("click", () => setCurrency("USD"));
     setCurrency(currency);
 
-    // Pricing card buttons scroll smoothly to email input & set plan
     document.getElementById("card-free-btn").addEventListener("click", () => {
       setPlan("free_beta");
-      document.getElementById("access").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("waitlist").scrollIntoView({ behavior: "smooth" });
       setTimeout(() => document.getElementById("email").focus(), 350);
     });
-    cardFounderBtn.addEventListener("click", () => {
+    document.getElementById("card-founder-btn").addEventListener("click", () => {
       setPlan("founder_preorder_399");
-      document.getElementById("access").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("waitlist").scrollIntoView({ behavior: "smooth" });
       setTimeout(() => document.getElementById("email").focus(), 350);
     });
 
-    // Form Submission to Formspree
+    // Formspree Submit
     function showStatus(msg, ok = true) {
       const box = document.getElementById("status-box");
-      box.classList.remove("hidden", "bg-emerald-500/15", "border-emerald-400/30", "text-emerald-200", "bg-rose-500/15", "border-rose-400/30", "text-rose-200");
+      box.classList.remove("hidden", "bg-emerald-500/10", "border-emerald-500/30", "text-emerald-800", "bg-rose-500/10", "border-rose-500/30", "text-rose-800");
       if (ok) {
-        box.classList.add("bg-emerald-500/15", "border-emerald-400/30", "text-emerald-200");
+        box.classList.add("bg-emerald-500/10", "border-emerald-500/30", "text-emerald-800");
       } else {
-        box.classList.add("bg-rose-500/15", "border-rose-400/30", "text-rose-200");
+        box.classList.add("bg-rose-500/10", "border-rose-500/30", "text-rose-800");
       }
       box.textContent = msg;
     }
@@ -611,9 +518,9 @@
         return;
       }
 
-      const origText = primaryBtn.textContent;
-      primaryBtn.disabled = true;
-      primaryBtn.textContent = "Reserving...";
+      const origText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Saving...";
       const label = selectedPlan === "founder_preorder_399" ? "Founder Pass" : "Free Beta";
 
       try {
@@ -633,8 +540,8 @@
       } catch (err) {
         showStatus(`Could not save right now (${err.message}). Please try again.`, false);
       } finally {
-        primaryBtn.disabled = false;
-        primaryBtn.textContent = origText;
+        submitBtn.disabled = false;
+        submitBtn.textContent = origText;
       }
     });
 
@@ -653,24 +560,19 @@
         body: "We offer a full 7-day no-questions-asked refund on paid Founder Passes if exports do not work cleanly on your computer or browser. Email tanvi@yourdomain.com with your receipt."
       }
     };
-
     const modal = document.getElementById("policy-modal");
-    const modalTitle = document.getElementById("modal-title");
-    const modalBody = document.getElementById("modal-body");
-
     document.querySelectorAll(".policy-link").forEach((btn) => {
       btn.addEventListener("click", () => {
         const p = POLICIES[btn.dataset.policy];
-        modalTitle.textContent = p.title;
-        modalBody.textContent = p.body;
+        document.getElementById("modal-title").textContent = p.title;
+        document.getElementById("modal-body").textContent = p.body;
         modal.classList.remove("hidden");
       });
     });
-
     document.getElementById("modal-close").addEventListener("click", () => modal.classList.add("hidden"));
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.add("hidden");
-    });
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.add("hidden"); });
+
+    updateCaptionPreview();
   </script>
 </body>
 </html>
