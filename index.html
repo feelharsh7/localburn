@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalBurn — 100% Private Browser Auto-Captions &amp; Burn-In</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-amber-400 selection:text-zinc-950">
+
+  <!-- Top Bar -->
+  <header class="border-b border-zinc-800/80 bg-zinc-950/90 sticky top-0 z-30 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-400 text-zinc-950 font-black text-sm">LB</span>
+        <span class="font-bold tracking-tight text-lg">LocalBurn</span>
+        <span class="hidden sm:inline-block text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+          0 KB Uploaded
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#pricing" class="text-sm text-zinc-300 hover:text-white transition">Pricing</a>
+        <a href="#waitlist" class="text-sm font-semibold px-3.5 py-2 rounded-lg bg-amber-400 text-zinc-950 hover:bg-amber-300 transition">
+          Reserve ₹399 Spot
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-14 pb-12 sm:pt-20 sm:pb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 mb-6">
+        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+        100% Private · Runs locally in your browser
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white max-w-3xl leading-[1.12]">
+        Burn captions into vertical videos without paying $20/month or uploading client footage.
+      </h1>
+
+      <p class="mt-5 text-base sm:text-lg text-zinc-300 max-w-2xl leading-relaxed">
+        Cloud editors paywalled auto-captions, delete unused credits when you downgrade, and claim broad rights over uploaded clips. LocalBurn transcribes audio and burns clean 1080p captions right inside your browser—even with Wi-Fi turned off.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <button id="hero-founder-btn" type="button" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-amber-400 text-zinc-950 font-bold text-base hover:bg-amber-300 transition">
+          Reserve ₹399 Founder Spot ($15 One-Time)
+        </button>
+        <button id="hero-free-btn" type="button" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-200 font-semibold text-base hover:border-zinc-500 transition">
+          Join Free Beta
+        </button>
+      </div>
+
+      <p class="mt-3 text-xs text-zinc-400">
+        Zero footage ever leaves your device. First 50 Founders lock in lifetime access for ₹399 ($15) once.
+      </p>
+    </section>
+
+    <!-- Interactive Before vs After Comparison -->
+    <section id="compare" class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-white">Cloud Editors vs. LocalBurn</h2>
+            <p class="text-sm text-zinc-400 mt-1">Tap to compare what happens when you click Export.</p>
+          </div>
+          <div class="inline-flex rounded-xl bg-zinc-950 p-1 border border-zinc-800 self-start">
+            <button id="btn-before" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-red-500/20 text-red-300 border border-red-500/30 transition">
+              Before (Cloud Trap)
+            </button>
+            <button id="btn-after" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold text-zinc-400 hover:text-white transition">
+              After (LocalBurn)
+            </button>
+          </div>
+        </div>
+
+        <div id="panel-before" class="grid md:grid-cols-3 gap-4">
+          <div class="rounded-xl bg-zinc-950 border border-red-500/30 p-5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-red-400">1. Paywalled Basics</div>
+            <p class="mt-2 text-sm text-zinc-200 font-medium">CapCut Pro ($19.99/mo) &amp; VEED ($25–$45/mo)</p>
+            <p class="mt-2 text-xs text-zinc-400">Basic auto-captions sit behind monthly paywalls; unused credits vanish when you downgrade.</p>
+          </div>
+          <div class="rounded-xl bg-zinc-950 border border-red-500/30 p-5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-red-400">2. NDA &amp; Footage Risk</div>
+            <p class="mt-2 text-sm text-zinc-200 font-medium">Cloud upload required</p>
+            <p class="mt-2 text-xs text-zinc-400">Raw client footage leaves your laptop onto third-party servers with broad licensing terms.</p>
+          </div>
+          <div class="rounded-xl bg-zinc-950 border border-red-500/30 p-5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-red-400">3. Export Hostage</div>
+            <p class="mt-2 text-sm text-zinc-200 font-medium">Watermarks &amp; annual locks</p>
+            <p class="mt-2 text-xs text-zinc-400">Finish editing, click Export, and hit forced watermarks or annual-only checkout walls.</p>
+          </div>
+        </div>
+
+        <div id="panel-after" class="hidden grid md:grid-cols-3 gap-4">
+          <div class="rounded-xl bg-zinc-950 border border-emerald-500/40 p-5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">1. Pay Once</div>
+            <p class="mt-2 text-sm text-zinc-200 font-medium">₹399 INR / $15 USD Founder Pass</p>
+            <p class="mt-2 text-xs text-zinc-400">Zero credit meters, zero recurring rent for captioning that runs on your own device.</p>
+          </div>
+          <div class="rounded-xl bg-zinc-950 border border-emerald-500/40 p-5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">2. Zero Server Upload</div>
+            <p class="mt-2 text-sm text-zinc-200 font-medium">0 KB leaves your browser</p>
+            <p class="mt-2 text-xs text-zinc-400">Every frame renders locally on your machine. Safe for confidential client and NDA videos.</p>
+          </div>
+          <div class="rounded-xl bg-zinc-950 border border-emerald-500/40 p-5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">3. Clean 1080p Export</div>
+            <p class="mt-2 text-sm text-zinc-200 font-medium">Bold Reels/Shorts presets</p>
+            <p class="mt-2 text-xs text-zinc-400">Export 9:16 vertical videos with burned-in word-highlight captions and zero watermarks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dual Pricing -->
+    <section id="pricing" class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+      <h2 class="text-2xl font-bold text-white">Simple Pricing. No Monthly Rent.</h2>
+      <p class="text-sm text-zinc-400 mt-1">Lock in your Founder Pass spot before public launch.</p>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Free Beta</div>
+            <div class="mt-2 text-3xl font-extrabold text-white">₹0 / $0</div>
+            <ul class="mt-4 space-y-2 text-sm text-zinc-300">
+              <li>• Local browser captioning &amp; preview</li>
+              <li>• Up to 3 clean 720p exports / day</li>
+              <li>• 0 KB uploaded — works offline</li>
+            </ul>
+          </div>
+          <button id="card-free-btn" type="button" class="mt-6 w-full inline-flex justify-center px-4 py-3 rounded-xl border border-zinc-700 text-sm font-semibold text-zinc-200 hover:border-zinc-500 transition">
+            Join Free Beta
+          </button>
+        </div>
+
+        <div class="rounded-2xl border border-amber-400/60 bg-zinc-900 p-6 flex flex-col justify-between relative">
+          <span class="absolute -top-3 right-5 px-2.5 py-0.5 rounded-full bg-amber-400 text-zinc-950 text-xs font-bold">
+            First 50 Founders
+          </span>
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-amber-400">Founder Pass (Lifetime)</div>
+            <div class="mt-2 flex items-baseline gap-3">
+              <span class="text-3xl font-extrabold text-white">₹399</span>
+              <span class="text-sm text-zinc-400">India (UPI) · or <strong class="text-white">$15 USD</strong> Global</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-sm text-zinc-200">
+              <li>• Unlimited 1080p / 4K watermark-free burn-in exports</li>
+              <li>• Bold Reels/Shorts word-highlight presets</li>
+              <li>• Hinglish + English local caption support</li>
+              <li>• One-time payment — zero monthly subscription</li>
+            </ul>
+          </div>
+          <button id="card-founder-btn" type="button" class="mt-6 w-full inline-flex justify-center px-4 py-3 rounded-xl bg-amber-400 text-zinc-950 text-sm font-bold hover:bg-amber-300 transition">
+            Reserve ₹399 Founder Spot
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Waitlist Capture -->
+    <section id="waitlist" class="max-w-3xl mx-auto px-4 sm:px-6 py-12 pb-16">
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Reserve Your Early Access Spot</h2>
+          <span id="selected-badge" class="text-xs px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 font-medium">
+            Ready for instant signup
+          </span>
+        </div>
+        <p class="text-sm text-zinc-400 mt-1">Enter your email once, then pick Free Beta or ₹399 Founder Spot below.</p>
+
+        <form id="waitlist-form" class="mt-6 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Your Email</label>
+              <input id="email" name="email" type="email" required placeholder="you@gmail.com"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label for="pain" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">What do you edit? (Optional)</label>
+              <input id="pain" name="pain" type="text" placeholder="e.g. Instagram Reels, client clips, YouTube Shorts"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3 pt-1">
+            <button id="submit-free-btn" type="button"
+              class="w-full px-5 py-3 rounded-xl bg-zinc-800 border border-zinc-700 text-white font-semibold text-sm hover:border-zinc-500 transition">
+              Join Free Beta
+            </button>
+            <button id="submit-founder-btn" type="button"
+              class="w-full px-5 py-3 rounded-xl bg-amber-400 text-zinc-950 font-bold text-sm hover:bg-amber-300 transition">
+              Reserve ₹399 Founder Spot
+            </button>
+          </div>
+        </form>
+
+        <div id="status-box" class="hidden mt-4 rounded-xl p-4 text-sm border"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Policy & Contact Footer (Ready for Payment Gateway Review) -->
+  <footer class="border-t border-zinc-900 bg-zinc-950 py-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="grid sm:grid-cols-4 gap-6 text-xs text-zinc-400">
+        <div>
+          <div class="font-semibold text-zinc-200 mb-1.5">Privacy Policy</div>
+          <p class="leading-relaxed">Your videos never leave your browser. All caption rendering happens locally on your device with zero server uploads. We only collect the email you submit on this waitlist.</p>
+        </div>
+        <div>
+          <div class="font-semibold text-zinc-200 mb-1.5">Terms of Use</div>
+          <p class="leading-relaxed">LocalBurn provides browser-based video captioning software for content you own or have permission to edit. Founder Pass grants single-user lifetime access to local web exports.</p>
+        </div>
+        <div>
+          <div class="font-semibold text-zinc-200 mb-1.5">Refund Policy</div>
+          <p class="leading-relaxed">Full 7-day no-questions-asked refund on paid Founder Passes if exports do not work cleanly on your computer or browser.</p>
+        </div>
+        <div>
+          <div class="font-semibold text-zinc-200 mb-1.5">Contact</div>
+          <p class="leading-relaxed">Questions or support:<br /><span class="text-zinc-200 select-all">tanvi@yourdomain.com</span></p>
+        </div>
+      </div>
+      <div class="pt-4 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+        <span>© 2026 LocalBurn. Built for creators who want local speed without rental software.</span>
+        <span>0 KB video upload · Runs in browser</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // LAUNCH SETTINGS — Replace the link below with your live Formspree link
+    // =========================================================================
+    const CONFIG = {
+      // Live Formspree waitlist endpoint for LocalBurn
+      WAITLIST_ENDPOINT: "https://formspree.io/f/meakgvgw",
+
+      // Optional: Paste your Razorpay Payment Page link later when ready
+      PREORDER_PAYMENT_URL: "https://rzp.io/l/REPLACE_WITH_RAZORPAY_LINK"
+    };
+
+    function isPlaceholder(val) {
+      return !val || val.includes("REPLACE_WITH_");
+    }
+
+    // Before vs After toggle
+    const btnBefore = document.getElementById("btn-before");
+    const btnAfter = document.getElementById("btn-after");
+    const panelBefore = document.getElementById("panel-before");
+    const panelAfter = document.getElementById("panel-after");
+
+    btnBefore.addEventListener("click", () => {
+      panelBefore.classList.remove("hidden");
+      panelAfter.classList.add("hidden");
+      btnBefore.className = "px-4 py-2 rounded-lg text-sm font-semibold bg-red-500/20 text-red-300 border border-red-500/30 transition";
+      btnAfter.className = "px-4 py-2 rounded-lg text-sm font-semibold text-zinc-400 hover:text-white transition";
+    });
+
+    btnAfter.addEventListener("click", () => {
+      panelAfter.classList.remove("hidden");
+      panelBefore.classList.add("hidden");
+      btnAfter.className = "px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 transition";
+      btnBefore.className = "px-4 py-2 rounded-lg text-sm font-semibold text-zinc-400 hover:text-white transition";
+    });
+
+    function showStatus(message, isSuccess = true) {
+      const box = document.getElementById("status-box");
+      box.classList.remove("hidden", "bg-emerald-500/10", "border-emerald-500/30", "text-emerald-200", "bg-red-500/10", "border-red-500/30", "text-red-200");
+      if (isSuccess) {
+        box.classList.add("bg-emerald-500/10", "border-emerald-500/30", "text-emerald-200");
+      } else {
+        box.classList.add("bg-red-500/10", "border-red-500/30", "text-red-200");
+      }
+      box.textContent = message;
+    }
+
+    function jumpToWaitlist(planType) {
+      const badge = document.getElementById("selected-badge");
+      badge.textContent = planType === "founder_preorder_399"
+        ? "Selected: ₹399 / $15 Founder Spot"
+        : "Selected: Free Beta";
+      document.getElementById("waitlist").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("email").focus(), 350);
+    }
+
+    document.getElementById("hero-founder-btn").addEventListener("click", () => jumpToWaitlist("founder_preorder_399"));
+    document.getElementById("card-founder-btn").addEventListener("click", () => jumpToWaitlist("founder_preorder_399"));
+    document.getElementById("hero-free-btn").addEventListener("click", () => jumpToWaitlist("free_beta"));
+    document.getElementById("card-free-btn").addEventListener("click", () => jumpToWaitlist("free_beta"));
+
+    async function submitPlan(planType) {
+      const emailInput = document.getElementById("email");
+      const painInput = document.getElementById("pain");
+      const freeBtn = document.getElementById("submit-free-btn");
+      const founderBtn = document.getElementById("submit-founder-btn");
+
+      if (!emailInput.checkValidity() || !emailInput.value.trim()) {
+        emailInput.reportValidity();
+        emailInput.focus();
+        return;
+      }
+
+      const email = emailInput.value.trim();
+      const pain = painInput.value.trim();
+      const label = planType === "founder_preorder_399" ? "₹399 ($15) Founder Spot" : "Free Beta";
+
+      if (isPlaceholder(CONFIG.WAITLIST_ENDPOINT)) {
+        const saved = JSON.parse(localStorage.getItem("localburn_waitlist") || "[]");
+        saved.push({ email, plan_type: planType, pain, ts: new Date().toISOString() });
+        localStorage.setItem("localburn_waitlist", JSON.stringify(saved));
+        showStatus(`Confirmed! Your ${label} spot is reserved for ${email}.`, true);
+        document.getElementById("waitlist-form").reset();
+        return;
+      }
+
+      freeBtn.disabled = true;
+      founderBtn.disabled = true;
+      const activeBtn = planType === "founder_preorder_399" ? founderBtn : freeBtn;
+      const origText = activeBtn.textContent;
+      activeBtn.textContent = "Saving...";
+
+      try {
+        const res = await fetch(CONFIG.WAITLIST_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({ email, plan_type: planType, pain })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        showStatus(`Confirmed! Your ${label} spot is reserved for ${email}. Check your inbox soon.`, true);
+        document.getElementById("waitlist-form").reset();
+
+        if (planType === "founder_preorder_399" && !isPlaceholder(CONFIG.PREORDER_PAYMENT_URL)) {
+          window.open(CONFIG.PREORDER_PAYMENT_URL, "_blank", "noopener,noreferrer");
+        }
+      } catch (err) {
+        showStatus(`Could not save right now (${err.message}). Please try again in a moment.`, false);
+      } finally {
+        freeBtn.disabled = false;
+        founderBtn.disabled = false;
+        activeBtn.textContent = origText;
+      }
+    }
+
+    document.getElementById("submit-free-btn").addEventListener("click", () => submitPlan("free_beta"));
+    document.getElementById("submit-founder-btn").addEventListener("click", () => submitPlan("founder_preorder_399"));
+    document.getElementById("waitlist-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      submitPlan("founder_preorder_399");
+    });
+  </script>
+</body>
+</html>
